@@ -61,7 +61,69 @@ export const hfConfig = {
 		fields: { question: 'question', answers: 'answers', date: 'date', metadata: 'metadata' }
 	},
 
+	// Marin markdown conversions of raw sources
+	marin_wikipedia_markdown: {
+		hf_id: 'marin-community/wikipedia-markdown',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'wikipedia',
+		fields: { text: 'text', title: 'title', url: 'url' }
+	},
+	marin_stackexchange_markdown: {
+		hf_id: 'marin-community/stackexchange-markdown',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'default',
+		fields: { text: 'text', title: 'title', url: 'url', date: 'date_created' }
+	},
+	marin_ar5iv_no_problem_markdown: {
+		hf_id: 'marin-community/ar5iv-no-problem-markdown',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'default',
+		fields: { text: 'text', id: 'id', source: 'source' }
+	},
+	marin_ar5iv_warning_markdown: {
+		hf_id: 'marin-community/ar5iv-warning-markdown',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'default',
+		fields: { text: 'text', id: 'id', source: 'source' }
+	},
+
 	// Filtered web datasets
+	atlantic_cc_sample: {
+		hf_id: 'marin-community/Atlantic-CC-Sample',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'atlantic_cc',
+		fields: {
+			text: 'text',
+			url: 'url',
+			crawl: 'crawl',
+			license: 'license',
+			fasttext_score: 'fasttext_score',
+			pooled_prob: 'pooled_prob',
+			modernbert_prob: 'modernbert_prob',
+			exact_copies: 'exact_copies',
+			fuzzy_cluster_size: 'fuzzy_cluster_size'
+		}
+	},
+	datashop_medical_qa: {
+		hf_id: 'marin-community/datashop-medical-qa',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'datashop_qa',
+		fields: { text: 'text', url: 'url', generated_text: 'generated_text' }
+	},
+	datashop_science_qa: {
+		hf_id: 'marin-community/datashop-science-qa',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'datashop_qa',
+		first_rows_only: true,
+		fields: { text: 'text', url: 'url' }
+	},
 	c4: {
 		hf_id: 'allenai/c4',
 		hf_config: 'en',
@@ -184,7 +246,64 @@ export const datasetMeta = {
 		lastUpdated: 'Apr 2023'
 	},
 
+	// Marin markdown conversions of raw sources
+	// Download sizes are the total size of the files stored in each HuggingFace dataset repository
+	// SOURCE: https://huggingface.co/datasets/marin-community/wikipedia-markdown - token count from dataset card
+	// SOURCE: https://huggingface.co/api/datasets/marin-community/wikipedia-markdown/treesize/main - download size
+	marin_wikipedia_markdown: {
+		name: 'Marin Wikipedia (Markdown)',
+		category: 'pre-training',
+		size: '8.59B tokens · 11.8GB download',
+		lastUpdated: 'May 2025'
+	},
+	// SOURCE: https://huggingface.co/datasets/marin-community/stackexchange-markdown - token count from dataset card
+	// SOURCE: https://huggingface.co/api/datasets/marin-community/stackexchange-markdown/treesize/main - download size
+	marin_stackexchange_markdown: {
+		name: 'Marin Stack Exchange (Markdown)',
+		category: 'pre-training',
+		size: '20.4B tokens · 20.6GB download',
+		lastUpdated: 'May 2025'
+	},
+	// SOURCE: https://huggingface.co/datasets/marin-community/ar5iv-no-problem-markdown - token count from dataset card
+	// SOURCE: https://huggingface.co/api/datasets/marin-community/ar5iv-no-problem-markdown/treesize/main - download size
+	marin_ar5iv_no_problem_markdown: {
+		name: 'Marin Ar5iv No Problem (Markdown)',
+		category: 'pre-training',
+		size: '2.74B tokens · 3.0GB download',
+		lastUpdated: 'May 2025'
+	},
+	// SOURCE: https://huggingface.co/datasets/marin-community/ar5iv-warning-markdown - token count from dataset card
+	// SOURCE: https://huggingface.co/api/datasets/marin-community/ar5iv-warning-markdown/treesize/main - download size
+	marin_ar5iv_warning_markdown: {
+		name: 'Marin Ar5iv Warning (Markdown)',
+		category: 'pre-training',
+		size: '19.6B tokens · 14.7GB download',
+		lastUpdated: 'May 2025'
+	},
+
 	// Filtered web
+	// SOURCE: https://huggingface.co/datasets/marin-community/Atlantic-CC-Sample - token count from dataset card
+	// SOURCE: https://huggingface.co/api/datasets/marin-community/Atlantic-CC-Sample/treesize/main - download size
+	atlantic_cc_sample: {
+		name: 'Atlantic-CC Sample',
+		category: 'curated',
+		size: '~281M tokens · 483MB download',
+		lastUpdated: 'Nov 2026'
+	},
+	// SOURCE: https://huggingface.co/api/datasets/marin-community/datashop-medical-qa/treesize/main - download size; there is no dataset card, so no token count
+	datashop_medical_qa: {
+		name: 'Datashop Medical QA',
+		category: 'curated',
+		size: '8.6GB download',
+		lastUpdated: 'Jul 2025'
+	},
+	// SOURCE: https://huggingface.co/api/datasets/marin-community/datashop-science-qa/treesize/main - download size; the dataset card gives no token count for the released QA data
+	datashop_science_qa: {
+		name: 'Datashop Science QA',
+		category: 'curated',
+		size: '25.2GB download',
+		lastUpdated: 'May 2025'
+	},
 	c4: {
 		name: 'C4',
 		category: 'curated',
@@ -269,6 +388,26 @@ export const categories = [
 ];
 
 /**
+ * Fetch a random row from the first rows of a dataset split.
+ * Used for datasets where HuggingFace serves only the first rows and the rows endpoint fails.
+ * @param {object} config - The dataset entry from hfConfig
+ * @returns {Promise<object|null>} - The sample row or null if none returned
+ */
+async function fetchFirstRowsSample(config) {
+	const firstRowsUrl = `https://datasets-server.huggingface.co/first-rows?dataset=${config.hf_id}&config=${config.hf_config}&split=${config.hf_split}`;
+	const res = await fetch(firstRowsUrl);
+	const data = await res.json();
+
+	if (data.error) {
+		console.error(`Error fetching ${config.hf_id}:`, data.error);
+		return null;
+	}
+
+	const rows = data.rows || [];
+	return rows[Math.floor(Math.random() * rows.length)]?.row || null;
+}
+
+/**
  * Fetch a random sample from a HuggingFace dataset
  * @param {string} datasetKey - The key of the dataset in hfConfig
  * @returns {Promise<object|null>} - The sample row or null if failed
@@ -280,6 +419,10 @@ export async function fetchRandomSample(datasetKey) {
 	}
 
 	try {
+		if (config.first_rows_only) {
+			return await fetchFirstRowsSample(config);
+		}
+
 		// First get the total number of rows
 		const infoUrl = `https://datasets-server.huggingface.co/info?dataset=${config.hf_id}&config=${config.hf_config}`;
 		const infoRes = await fetch(infoUrl);

@@ -31,6 +31,8 @@
 	import GutenbergFormat from './formats/GutenbergFormat.svelte';
 	import ArxivFormat from './formats/ArxivFormat.svelte';
 	import StackExchangeFormat from './formats/StackExchangeFormat.svelte';
+	import DatashopQAFormat from './formats/DatashopQAFormat.svelte';
+	import AtlanticCCFormat from './formats/AtlanticCCFormat.svelte';
 
 	// Format component mapping
 	const formatComponents = {
@@ -48,6 +50,8 @@
 		gutenberg: GutenbergFormat,
 		arxiv: ArxivFormat,
 		stackexchange: StackExchangeFormat,
+		datashop_qa: DatashopQAFormat,
+		atlantic_cc: AtlanticCCFormat,
 		default: DefaultFormat
 	};
 
