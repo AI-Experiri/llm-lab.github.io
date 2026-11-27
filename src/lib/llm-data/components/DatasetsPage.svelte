@@ -64,6 +64,25 @@
 				{ name: 'Sites', count: '170+' }
 			],
 			note: 'Vote scores provide natural quality signals for filtering.'
+		},
+		// SOURCE: https://marin.community/ - description, origin, and developer
+		// SOURCE: https://huggingface.co/datasets/marin-community/wikipedia-markdown - 8.59B tokens
+		// SOURCE: https://huggingface.co/datasets/marin-community/stackexchange-markdown - 20.4B tokens
+		// SOURCE: https://huggingface.co/datasets/marin-community/ar5iv-no-problem-markdown - 2.74B and 19.6B tokens
+		// SOURCE: https://huggingface.co/datasets/marin-community/Atlantic-CC-Sample - ~281M tokens
+		{
+			name: 'Marin',
+			icon: '⛵',
+			desc: 'Open AI lab that shares its code, model weights, experiment results, and the sources of all the data in its training corpus.',
+			sources: [
+				{ name: 'Wikipedia (Markdown)', count: '8.59B tokens' },
+				{ name: 'Stack Exchange (Markdown)', count: '20.4B tokens' },
+				{ name: 'Ar5iv No Problem (Markdown)', count: '2.74B tokens' },
+				{ name: 'Ar5iv Warning (Markdown)', count: '19.6B tokens' },
+				{ name: 'Atlantic-CC Sample', count: '~281M tokens' }
+			],
+			note: 'Started in 2024 at Stanford by David Hall and Percy Liang; primarily developed by Open Athena.',
+			link: 'https://marin.community/'
 		}
 	];
 
@@ -324,6 +343,17 @@
 							<span class="text-[var(--color-accent)]">Note:</span>
 							{source.note}
 						</p>
+					{/if}
+
+					{#if source.link}
+						<a
+							href={source.link}
+							target="_blank"
+							rel="noopener noreferrer external"
+							class="mt-2 inline-block font-semibold text-[var(--text-tiny)] text-violet-400 transition-colors hover:text-violet-300"
+						>
+							{new URL(source.link).hostname} ↗
+						</a>
 					{/if}
 				</div>
 			{/each}
