@@ -33,6 +33,15 @@
 	import StackExchangeFormat from './formats/StackExchangeFormat.svelte';
 	import DatashopQAFormat from './formats/DatashopQAFormat.svelte';
 	import AtlanticCCFormat from './formats/AtlanticCCFormat.svelte';
+	import FineWikiFormat from './formats/FineWikiFormat.svelte';
+	import HackerNewsFormat from './formats/HackerNewsFormat.svelte';
+	import OpenDebateEvidenceFormat from './formats/OpenDebateEvidenceFormat.svelte';
+	import MarinStackExchangeFormat from './formats/MarinStackExchangeFormat.svelte';
+	import MarinAr5ivFormat from './formats/MarinAr5ivFormat.svelte';
+	import OyezOralArgsFormat from './formats/OyezOralArgsFormat.svelte';
+	import ScotusTranscriptFormat from './formats/ScotusTranscriptFormat.svelte';
+	import UKHansardFormat from './formats/UKHansardFormat.svelte';
+	import CaselawFormat from './formats/CaselawFormat.svelte';
 
 	// Format component mapping
 	const formatComponents = {
@@ -40,6 +49,7 @@
 		fineweb_edu: FineWebEduFormat,
 		pile: PileFormat,
 		wikipedia: WikipediaFormat,
+		finewiki: FineWikiFormat,
 		c4: C4Format,
 		openwebtext: OpenWebTextFormat,
 		codeparrot: CodeParrotFormat,
@@ -50,6 +60,14 @@
 		gutenberg: GutenbergFormat,
 		arxiv: ArxivFormat,
 		stackexchange: StackExchangeFormat,
+		hacker_news: HackerNewsFormat,
+		open_debate_evidence: OpenDebateEvidenceFormat,
+		marin_stackexchange: MarinStackExchangeFormat,
+		marin_ar5iv: MarinAr5ivFormat,
+		oyez_oral_args: OyezOralArgsFormat,
+		scotus_transcript: ScotusTranscriptFormat,
+		uk_hansard: UKHansardFormat,
+		caselaw: CaselawFormat,
 		datashop_qa: DatashopQAFormat,
 		atlantic_cc: AtlanticCCFormat,
 		default: DefaultFormat

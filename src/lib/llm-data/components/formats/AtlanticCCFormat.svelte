@@ -4,12 +4,16 @@
 <!-- SOURCE: https://huggingface.co/datasets/marin-community/Atlantic-CC-Sample - "Fields" table defines every label shown here -->
 
 <script>
+	import MarkdownContent from '../MarkdownContent.svelte';
+	import { looksLikeMarkdown } from '$lib/llm-data/data/markdown.js';
+
 	let { sample } = $props();
 
 	// fuzzy_cluster_size value the dataset card reserves for the giant chained cluster
 	const giantChainedCluster = 4557202931;
 
 	const text = $derived(sample?.text || '');
+	const isMarkdown = $derived(looksLikeMarkdown(text));
 	const url = $derived(sample?.url || '');
 	const crawl = $derived(sample?.crawl || '');
 	const license = $derived(sample?.license || '');
@@ -48,6 +52,13 @@
 				class="rounded-full border border-blue-700/50 bg-blue-900/40 px-2 py-0.5 text-[var(--text-tiny)] text-blue-300"
 			>
 				Crawl: {crawl}
+			</span>
+		{/if}
+		{#if isMarkdown}
+			<span
+				class="rounded-full border border-fuchsia-700/50 bg-fuchsia-900/40 px-2 py-0.5 text-[var(--text-tiny)] text-fuchsia-300"
+			>
+				Markdown
 			</span>
 		{/if}
 	</div>
@@ -105,9 +116,7 @@
 	<div class="rounded-lg border border-[var(--color-secondary)] bg-[var(--color-bg)] p-3">
 		<p class="mb-2 text-[var(--color-muted)] text-[var(--text-tiny)]">Extracted Main Text</p>
 		<div class="max-h-96 overflow-y-auto">
-			<p class="break-words whitespace-pre-wrap text-[var(--color-text)] text-[var(--text-small)]">
-				{text}
-			</p>
+			<MarkdownContent {text} />
 		</div>
 	</div>
 </div>

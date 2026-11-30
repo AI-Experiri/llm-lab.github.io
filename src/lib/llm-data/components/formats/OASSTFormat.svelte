@@ -1,7 +1,11 @@
 <script>
+	import MarkdownContent from '../MarkdownContent.svelte';
+	import { looksLikeMarkdown } from '$lib/llm-data/data/markdown.js';
+
 	let { sample, showRaw = false } = $props();
 
 	const text = $derived(sample?.text || '');
+	const isMarkdown = $derived(looksLikeMarkdown(text));
 	const role = $derived(sample?.role || '');
 	const lang = $derived(sample?.lang || '');
 	const messageId = $derived(sample?.message_id || '');
@@ -50,6 +54,13 @@
 					{lang}
 				</span>
 			{/if}
+			{#if isMarkdown}
+				<span
+					class="rounded-full border border-fuchsia-700/50 bg-fuchsia-900/40 px-2 py-0.5 text-[var(--text-tiny)] text-fuchsia-300"
+				>
+					Markdown
+				</span>
+			{/if}
 		</div>
 
 		<!-- Message ID -->
@@ -88,11 +99,7 @@
 					{/if}
 				</div>
 				<div class="max-h-80 overflow-y-auto">
-					<p
-						class="break-words whitespace-pre-wrap text-[var(--color-text)] text-[var(--text-small)]"
-					>
-						{text}
-					</p>
+					<MarkdownContent {text} />
 				</div>
 			</div>
 		</div>

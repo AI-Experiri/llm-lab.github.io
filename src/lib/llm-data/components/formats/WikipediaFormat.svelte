@@ -1,9 +1,13 @@
 <script>
+	import MarkdownContent from '../MarkdownContent.svelte';
+	import { looksLikeMarkdown } from '$lib/llm-data/data/markdown.js';
+
 	let { sample, showRaw = false } = $props();
 
 	const text = $derived(sample?.text || '');
 	const title = $derived(sample?.title || '');
 	const url = $derived(sample?.url || '');
+	const isMarkdown = $derived(looksLikeMarkdown(text));
 </script>
 
 {#if showRaw}
@@ -24,6 +28,13 @@
 				</svg>
 				Wikipedia
 			</span>
+			{#if isMarkdown}
+				<span
+					class="rounded-full border border-fuchsia-700/50 bg-fuchsia-900/40 px-2 py-0.5 text-[var(--text-tiny)] text-fuchsia-300"
+				>
+					Markdown
+				</span>
+			{/if}
 		</div>
 
 		<!-- Title -->
@@ -47,11 +58,7 @@
 		<div class="rounded-lg border border-[var(--color-secondary)] bg-[var(--color-bg)] p-3">
 			<p class="mb-2 text-[var(--color-muted)] text-[var(--text-tiny)]">Article Content</p>
 			<div class="max-h-96 overflow-y-auto">
-				<p
-					class="leading-relaxed break-words whitespace-pre-wrap text-[var(--color-text)] text-[var(--text-small)]"
-				>
-					{text}
-				</p>
+				<MarkdownContent {text} />
 			</div>
 		</div>
 	</div>

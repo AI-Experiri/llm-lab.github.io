@@ -33,6 +33,24 @@ export const hfConfig = {
 		format: 'wikipedia',
 		fields: { text: 'text', title: 'title', url: 'url' }
 	},
+	finewiki: {
+		hf_id: 'HuggingFaceFW/finewiki',
+		hf_config: 'en',
+		hf_split: 'train',
+		format: 'finewiki',
+		fields: {
+			text: 'text',
+			title: 'title',
+			url: 'url',
+			date_modified: 'date_modified',
+			in_language: 'in_language',
+			wikidata_id: 'wikidata_id',
+			bytes_html: 'bytes_html',
+			wikitext: 'wikitext',
+			infoboxes: 'infoboxes',
+			has_math: 'has_math'
+		}
+	},
 
 	// Raw sources - Books
 	gutenberg: {
@@ -61,6 +79,30 @@ export const hfConfig = {
 		fields: { question: 'question', answers: 'answers', date: 'date', metadata: 'metadata' }
 	},
 
+	// Raw sources - Forum & Community
+	hacker_news: {
+		hf_id: 'open-index/hacker-news',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'hacker_news',
+		first_rows_only: true,
+		fields: {
+			id: 'id',
+			type: 'type',
+			by: 'by',
+			time: 'time',
+			title: 'title',
+			url: 'url',
+			text: 'text',
+			score: 'score',
+			descendants: 'descendants',
+			parent: 'parent',
+			kids: 'kids',
+			deleted: 'deleted',
+			dead: 'dead'
+		}
+	},
+
 	// Marin markdown conversions of raw sources
 	marin_wikipedia_markdown: {
 		hf_id: 'marin-community/wikipedia-markdown',
@@ -73,22 +115,22 @@ export const hfConfig = {
 		hf_id: 'marin-community/stackexchange-markdown',
 		hf_config: 'default',
 		hf_split: 'train',
-		format: 'default',
-		fields: { text: 'text', title: 'title', url: 'url', date: 'date_created' }
+		format: 'marin_stackexchange',
+		fields: { text: 'text', title: 'title', url: 'url', date: 'date_created', id: 'id' }
 	},
 	marin_ar5iv_no_problem_markdown: {
 		hf_id: 'marin-community/ar5iv-no-problem-markdown',
 		hf_config: 'default',
 		hf_split: 'train',
-		format: 'default',
-		fields: { text: 'text', id: 'id', source: 'source' }
+		format: 'marin_ar5iv',
+		fields: { text: 'text', id: 'id', source: 'source', format: 'format' }
 	},
 	marin_ar5iv_warning_markdown: {
 		hf_id: 'marin-community/ar5iv-warning-markdown',
 		hf_config: 'default',
 		hf_split: 'train',
-		format: 'default',
-		fields: { text: 'text', id: 'id', source: 'source' }
+		format: 'marin_ar5iv',
+		fields: { text: 'text', id: 'id', source: 'source', format: 'format' }
 	},
 
 	// Filtered web datasets
@@ -137,6 +179,92 @@ export const hfConfig = {
 		hf_split: 'train',
 		format: 'openwebtext',
 		fields: { text: 'text' }
+	},
+	open_debate_evidence_dedup: {
+		hf_id: 'Hellisotherpeople/OpenDebateEvidence-Deduplicated-Anonymized',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'open_debate_evidence',
+		first_rows_only: true,
+		fields: {
+			tag: 'tag',
+			cite: 'cite',
+			fullcite: 'fullcite',
+			summary: 'summary',
+			spoken: 'spoken',
+			fulltext: 'fulltext',
+			textLength: 'textLength',
+			pocket: 'pocket',
+			hat: 'hat',
+			block: 'block',
+			duplicateCount: 'duplicateCount',
+			side: 'side',
+			caselistDisplayName: 'caselistDisplayName',
+			year: 'year',
+			event: 'event',
+			level: 'level'
+		}
+	},
+	oyez_oral_args: {
+		hf_id: 'ai-law-society-lab/oral-args-data-and-results',
+		repo_json_dir: 'transcript_data/cleaned_transcripts/restructured_overlaps_removed',
+		format: 'oyez_oral_args',
+		fields: {
+			title: 'title',
+			sections: 'sections'
+		}
+	},
+	us_scotus_oral_arguments: {
+		hf_id: 'incrediblecrab/us-scotus-oral-arguments',
+		hf_config: 'argument-transcripts',
+		hf_split: 'train',
+		format: 'scotus_transcript',
+		first_rows_only: true,
+		fields: {
+			id: 'id',
+			partition: 'partition',
+			url: 'url',
+			term: 'term',
+			date: 'date',
+			docket: 'docket',
+			title: 'title',
+			media_type: 'media_type',
+			file_size: 'file_size',
+			pages: 'pages',
+			image_pages: 'image_pages',
+			ocr_pages: 'ocr_pages',
+			text_source: 'text_source',
+			text: 'text',
+			ocr_text: 'ocr_text',
+			extractor: 'extractor'
+		}
+	},
+	uk_hansard_filtered: {
+		hf_id: 'common-pile/uk_hansard_filtered',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'uk_hansard',
+		fields: {
+			id: 'id',
+			source: 'source',
+			added: 'added',
+			metadata: 'metadata',
+			text: 'text'
+		}
+	},
+	caselaw_access_project: {
+		hf_id: 'common-pile/caselaw_access_project',
+		hf_config: 'default',
+		hf_split: 'train',
+		format: 'caselaw',
+		fields: {
+			id: 'id',
+			source: 'source',
+			added: 'added',
+			created: 'created',
+			metadata: 'metadata',
+			text: 'text'
+		}
 	},
 
 	// Code datasets
@@ -221,6 +349,14 @@ export const datasetMeta = {
 		size: '21GB (English)',
 		lastUpdated: 'Nov 2023'
 	},
+	// SOURCE: https://huggingface.co/datasets/HuggingFaceFW/finewiki - Available subsets table for en (35.1 GB, 6,614,655 pages)
+	// SOURCE: https://huggingface.co/api/datasets/HuggingFaceFW/finewiki - lastModified (2025-10-22)
+	finewiki: {
+		name: 'FineWiki (English)',
+		category: 'pre-training',
+		size: '6.61M pages · 35.1GB',
+		lastUpdated: 'Oct 2025'
+	},
 
 	// Raw sources - Books
 	gutenberg: {
@@ -244,6 +380,16 @@ export const datasetMeta = {
 		category: 'pre-training',
 		size: '10M Q&A pairs',
 		lastUpdated: 'Apr 2023'
+	},
+
+	// Raw sources - Forum & Community
+	// SOURCE: https://huggingface.co/api/datasets/open-index/hacker-news/treesize/main - download size (12.4GB)
+	// SOURCE: https://huggingface.co/api/datasets/open-index/hacker-news - lastModified (2026-08-23)
+	hacker_news: {
+		name: 'Hacker News',
+		category: 'pre-training',
+		size: '12.4GB download',
+		lastUpdated: 'Aug 2026'
 	},
 
 	// Marin markdown conversions of raw sources
@@ -315,6 +461,46 @@ export const datasetMeta = {
 		category: 'curated',
 		size: '38GB',
 		lastUpdated: 'Dec 2019'
+	},
+	// SOURCE: https://datasets-server.huggingface.co/info?dataset=Hellisotherpeople/OpenDebateEvidence-Deduplicated-Anonymized&config=default - 756,178 rows
+	// SOURCE: https://huggingface.co/api/datasets/Hellisotherpeople/OpenDebateEvidence-Deduplicated-Anonymized/treesize/main - download size (3.29GB)
+	open_debate_evidence_dedup: {
+		name: 'OpenDebateEvidence-Dedup',
+		category: 'curated',
+		size: '756K cards · 3.3GB download',
+		lastUpdated: 'Aug 2026'
+	},
+	// SOURCE: https://huggingface.co/datasets/ai-law-society-lab/oral-args-data-and-results - 2,488 cleaned Oyez transcripts (1991-2025), CC-BY-4.0
+	// SOURCE: https://huggingface.co/api/datasets/ai-law-society-lab/oral-args-data-and-results/treesize/main - download size (2.93GB)
+	oyez_oral_args: {
+		name: 'Oyez SCOTUS Oral Arguments',
+		category: 'curated',
+		size: '2,488 transcripts (1991–2025) · 2.93GB',
+		lastUpdated: 'Apr 2026'
+	},
+	// SOURCE: https://huggingface.co/datasets/incrediblecrab/us-scotus-oral-arguments - argument-transcripts collection (6,142 files, 48.71 GB incl. PDFs)
+	// SOURCE: https://huggingface.co/api/datasets/incrediblecrab/us-scotus-oral-arguments - lastModified (2026-11-30)
+	us_scotus_oral_arguments: {
+		name: 'US SCOTUS Oral Arguments (Official)',
+		category: 'curated',
+		size: '6,142 transcripts · 48.7GB (incl. PDFs)',
+		lastUpdated: 'Nov 2026'
+	},
+	// SOURCE: https://huggingface.co/datasets/common-pile/uk_hansard_filtered - Dataset Statistics (47,909 documents, 9.6 UTF-8 GB)
+	// SOURCE: https://huggingface.co/api/datasets/common-pile/uk_hansard_filtered - lastModified (2025-06-06)
+	uk_hansard_filtered: {
+		name: 'UK Hansard (Common Pile)',
+		category: 'curated',
+		size: '47.9K sessions · 9.6GB UTF-8',
+		lastUpdated: 'Jun 2025'
+	},
+	// SOURCE: https://huggingface.co/datasets/common-pile/caselaw_access_project - Dataset Statistics (6,919,240 documents, 78 UTF-8 GB)
+	// SOURCE: https://huggingface.co/api/datasets/common-pile/caselaw_access_project - lastModified (2025-06-06)
+	caselaw_access_project: {
+		name: 'Caselaw Access Project (Common Pile)',
+		category: 'curated',
+		size: '6.92M cases · 78GB UTF-8',
+		lastUpdated: 'Jun 2025'
 	},
 
 	// Code
@@ -407,6 +593,46 @@ async function fetchFirstRowsSample(config) {
 	return rows[Math.floor(Math.random() * rows.length)]?.row || null;
 }
 
+const repoJsonListCache = new Map();
+
+/**
+ * Fetch a random JSON file from a HuggingFace dataset repository directory.
+ * Used for datasets stored as raw JSON files without a datasets-server Parquet index.
+ * @param {object} config - The dataset entry from hfConfig
+ * @returns {Promise<object|null>} - The parsed JSON object with file metadata or null
+ */
+async function fetchRepoJsonSample(config) {
+	const cacheKey = `${config.hf_id}:${config.repo_json_dir}`;
+	let files = repoJsonListCache.get(cacheKey);
+
+	if (!files) {
+		const treeUrl = `https://huggingface.co/api/datasets/${config.hf_id}/tree/main/${config.repo_json_dir}`;
+		const treeRes = await fetch(treeUrl);
+		const treeData = await treeRes.json();
+		if (!Array.isArray(treeData)) {
+			console.error(`Error listing files for ${config.hf_id}:`, treeData);
+			return null;
+		}
+		files = treeData
+			.filter((entry) => entry.type === 'file' && entry.path?.endsWith('.json'))
+			.map((entry) => entry.path);
+		repoJsonListCache.set(cacheKey, files);
+	}
+
+	if (files.length === 0) return null;
+
+	const chosenPath = files[Math.floor(Math.random() * files.length)];
+	const rawUrl = `https://huggingface.co/datasets/${config.hf_id}/resolve/main/${chosenPath}`;
+	const fileRes = await fetch(rawUrl);
+	const data = await fileRes.json();
+
+	return {
+		...data,
+		file_path: chosenPath,
+		source_url: rawUrl
+	};
+}
+
 /**
  * Fetch a random sample from a HuggingFace dataset
  * @param {string} datasetKey - The key of the dataset in hfConfig
@@ -419,6 +645,10 @@ export async function fetchRandomSample(datasetKey) {
 	}
 
 	try {
+		if (config.repo_json_dir) {
+			return await fetchRepoJsonSample(config);
+		}
+
 		if (config.first_rows_only) {
 			return await fetchFirstRowsSample(config);
 		}

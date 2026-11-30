@@ -2,6 +2,7 @@
 <!-- ABOUTME: Shows the dialogue as question and answer turns, with the source web page when the row has one -->
 
 <script>
+	import MarkdownContent from '../MarkdownContent.svelte';
 	import { parseQATurns } from '$lib/llm-data/data/qaTurns.js';
 
 	let { sample } = $props();
@@ -70,13 +71,15 @@
 							{/if}
 						</p>
 					{/if}
-					<p
-						class="break-words whitespace-pre-wrap text-[var(--text-small)] {turn.kind === 'text'
-							? 'text-[var(--color-muted)]'
-							: 'text-[var(--color-text)]'}"
-					>
-						{turn.text}
-					</p>
+					{#if turn.kind === 'text'}
+						<p
+							class="break-words whitespace-pre-wrap text-[var(--color-muted)] text-[var(--text-small)]"
+						>
+							{turn.text}
+						</p>
+					{:else}
+						<MarkdownContent text={turn.text} />
+					{/if}
 				</div>
 			{/each}
 		</div>
